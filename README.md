@@ -1,6 +1,7 @@
 # Лаб 16 — Эцсийн нэгтгэсэн даалгавар (F.CSA313)
 
-**Оюутан:** Хоролмаа ДЭЛГЭР (Х.Дэлгэр) · **Оюутны код:** B222270835
+**Оюутан:** Х.Дэлгэр
+**Оюутны код:** B222270835
 **Хичээл:** F.CSA313 Программ хангамжийн чанарын баталгаа ба тест (2026)
 
 Хэрэгслийн хувилбар (`results/versions.txt`):
@@ -26,7 +27,7 @@ OS name: "windows 10", version: "10.0", arch: "amd64", family: "windows"
 |-------|----------|
 | Тест дизайн (EP + BVA), тестээс ӨМНӨ commit | [`test-design.md`](test-design.md) |
 | Эхлэлийн төлөв | `results/mvn-verify-start.txt`, `results/jacoco-start.csv`, `results/pit-start.txt` |
-| Branch protection | `results/direct-push-rejected.txt` |
+| Branch protection | `results/direct-push-rejected.txt` (GH013, push declined) |
 | PR #1 — улаан тестүүд → засвар → ногоон | `results/mvn-test-red.txt`, `results/mvn-verify-fixed.txt` |
 | PR #2 — mutation score | `results/pit-before.txt`, `results/pit-after.txt` |
 
@@ -61,13 +62,20 @@ Starter-ын 8 тест бүгд ногоон, мөрийн хамралт 100% 
 | Өмнө (PR #1-ийн дараа) | 31 | 31 | 100% | `results/pit-before.txt` |
 | Дараа (PR #2) | 31 | 31 | 100% | `results/pit-after.txt` |
 
-PR #1-ийн дараа PIT бүх 31 мутантыг алсан (амьд мутант 0) тул алах амьд мутант үлдээгүй. Шалтгаан: PR #1-ийн тестүүд ангийн заагийн хоёр талыг (5/6, 17/18, 64/65, 120/121, 0/1, 9/10) яг утгаар шалгадаг тул `<`/`<=` солих болон тогтмолыг өөрчлөх мутант бүр ядаж нэг тестийг унагаадаг. PR #2-т бүх насны ангид амралтын өдрийн нэмэгдэл ба бүлгийн хөнгөлөлтийг хослуулсан тестүүд (`finalPriceAcrossAgeClasses`, `finalPriceRejectsNegativeAgeInGroup`) нэмж, score-ыг хадгалсан (дараа нь 31/31).
+PR #1-ийн дараа PIT бүх 31 мутантыг алсан (амьд мутант 0) тул алах амьд мутант үлдээгүй. Шалтгаан: PR #1-ийн тестүүд ангийн заагийн хоёр талыг (5/6, 17/18, 64/65, 120/121, 0/1, 9/10) яг утгаар шалгадаг тул заагийг шилжүүлэх, нөхцөлийг устгах, арифметик үйлдлийг солих мутант бүр ядаж нэг тестийг унагаадаг. PR #2-т бүх насны ангид амралтын өдрийн нэмэгдэл ба бүлгийн хөнгөлөлтийг хослуулсан тестүүд (`finalPriceAcrossAgeClasses`, `finalPriceRejectsNegativeAgeInGroup`) нэмж, score-ыг хадгалсан (дараа нь 31/31).
 
-Mutator тус бүрийн задаргаа (`ConditionalsBoundary`, `Math`, `NegateConditionals`, `PrimitiveReturns`,
-`RemoveConditional`) `results/pit-after.txt`-д байна. `ConditionalsBoundary` мутантуудыг (`<=` ↔ `<`,
+Mutator тус бүрийн задаргаа (`RemoveConditional` ORDER/EQUAL × IF/ELSE — 16, `ConditionalsBoundary` — 7,
+`Math` — 4, `PrimitiveReturns` — 4; нийт 31, бүгд KILLED) `results/pit-after.txt`-д байна. `ConditionalsBoundary` мутантуудыг (`<=` ↔ `<`,
 `>=` ↔ `>`) BVA-гийн 5/6, 17/18, 64/65, 120/121, 0/1, 9/10 хос утгууд алсан; `Math` мутантуудыг
 (`*` ↔ `/`) 12000, 10200, 8500 гэх мэт яг утгын assert-ууд алсан; `if (weekend)` нөхцөлийг устгасан
 мутантыг амралтын өдрийн яг үнийн тест алсан.
+
+## Branch protection-ийн тэмдэглэл
+
+`main` дээрх `6537967 test: direct push` commit нь ruleset идэвхжээгүй байхад хийсэн анхны туршилт.
+Ruleset-ийг (PR шаардах, `build` шалгалт, force push хориглох, bypass хоосон) идэвхжүүлсний дараа
+дахин туршихад push татгалзагдсан (`results/direct-push-rejected.txt`). Force push хийгээгүй тул энэ
+commit түүхэнд үлдсэн; README-д нэмэгдсэн "test" мөрийг PR #2 арилгасан.
 
 ## Review
 
