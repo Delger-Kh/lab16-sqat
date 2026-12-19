@@ -123,4 +123,28 @@ class TicketPricingTest {
     void finalPriceRejectsInvalidAge() {
         assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(121, false, 1));
     }
+
+    // ---------------------------------------------------------------
+    // PR #2: mutation testing-ийн дараа нэмсэн тестүүд
+    // ---------------------------------------------------------------
+
+    @ParameterizedTest(name = "finalPrice({0}, {1}, {2}) = {3}")
+    @CsvSource({
+        "3, true, 1, 0",
+        "6, true, 1, 6000",
+        "65, true, 1, 4800",
+        "12, false, 10, 4250",
+        "70, true, 10, 4080",
+        "30, true, 100, 10200"
+    })
+    @DisplayName("finalPrice: бүх насны ангид нэмэгдэл ба хөнгөлөлт")
+    void finalPriceAcrossAgeClasses(int age, boolean weekend, int groupSize, int expected) {
+        assertEquals(expected, tp.finalPrice(age, weekend, groupSize));
+    }
+
+    @Test
+    @DisplayName("finalPrice: хүчингүй насыг groupSize-аас үл хамааран татгалзана")
+    void finalPriceRejectsNegativeAgeInGroup() {
+        assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(-1, true, 10));
+    }
 }
