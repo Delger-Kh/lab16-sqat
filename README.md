@@ -21,3 +21,4 @@ mvn test-compile org.pitest:pitest-maven:mutationCoverage   # тайлан: targ
 ```
 
 Дэлгэрэнгүйг лабораторийн удирдамжаас харна уу.
+test
